@@ -3,6 +3,8 @@ import Lenis from "lenis";
 import { useStore } from "./lib/store";
 import { $, $$, emitScroll, onScroll, rm, rt } from "./lib/runtime";
 import { Background, ChapterDots, Cursor, Curtain, Drawer, Footer, Menu, Nav, NextBar, Preloader, Wordmark } from "./components/shell";
+import { Garland } from "./components/christmas";
+import { xmas } from "./lib/season";
 import { Home } from "./pages/Home";
 import { Careers, Contact, Insights, Services, Studio, Work } from "./pages/Pages";
 
@@ -122,6 +124,7 @@ export default function App() {
     <>
       <Preloader />
       <Background />
+      {xmas && <Garland className="xg-top" />}
       <Nav />
       <Menu />
       <ChapterDots />

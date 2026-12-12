@@ -3,6 +3,7 @@ import { FAQ, P, SI, SL, SLI, SV, TECH, WORK } from "../data/content";
 import { Cards, Cta, Dash, Ico, Svc } from "../components/parts";
 import { useStore } from "../lib/store";
 import { $, onScroll, rm, rt } from "../lib/runtime";
+import { xmas } from "../lib/season";
 
 /* Hero slideshow: auto 6s, pause on hover/focus, swipe, thirds-click, segment buttons */
 function Slideshow() {
@@ -92,9 +93,9 @@ function Hero() {
       <span className="dc d2" style={{ right: "34%", top: "24%", "--f": "100px" }}>AI</span>
       <span className="dc d3" style={{ right: "3%", top: "50%", "--f": "-100px" }}>SaaS</span>
       <div className="w">
-        <div className="cn"><span className="ey">Deca Corpus / Digital technology studio</span></div>
+        <div className="cn"><span className="ey">{xmas ? "Season’s greetings from DecaCorpus" : "Deca Corpus / Digital technology studio"}</span></div>
         <div className="hh">
-          <h1><span><b>Build</b></span><span><b>what’s</b></span><span className="sg"><b><em className="sf">next.</em></b></span></h1>
+          <h1><span><b>Build</b></span><span><b>what’s</b></span><span className="sg"><b><em className="sf">next{xmas ? <i className="xr">.</i> : "."}</em></b></span></h1>
           <span className="stk" aria-hidden="true">Systems, not silos.</span>
           <a className="rb" href="#/contact" aria-label="Start a project" data-cur="Start">↗</a>
         </div>
@@ -103,7 +104,7 @@ function Hero() {
             <p className="l">We don’t just build websites. We build the systems behind businesses.</p>
             <p className="s">We engineer digital products, software systems, SaaS platforms and business technology built for the real world.</p>
             <div className="bt" style={{ marginTop: 28, display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <a className="b" href="#/contact">Start a Project</a><a className="b g" href="#/work">See the concept</a>
+              <a className="b" href="#/contact">Start a Project</a><a className="b g" href="#/work">See our work</a>
             </div>
           </div>
           <Slideshow />

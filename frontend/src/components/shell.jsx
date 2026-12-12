@@ -3,6 +3,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { ARR, NM, ORD, SV, href } from "../data/content";
 import { useStore } from "../lib/store";
 import { $, $$, onScroll, rm, rt } from "../lib/runtime";
+import { xmas } from "../lib/season";
+import { Garland } from "./christmas";
+import { startSnow } from "../lib/snow";
 
 /* Text roll: rollAll() wraps a label in two stacked copies. */
 export const R = ({ children }) => (
@@ -61,7 +64,7 @@ export function Preloader() {
   return (
     <div className="ld" id="ld" ref={ld}>
       <div className="lw">
-        <small>INITIALIZING DIGITAL SYSTEM...</small>
+        <small>{xmas ? "UNWRAPPING WHAT’S NEXT..." : "INITIALIZING DIGITAL SYSTEM..."}</small>
         <b><span id="lc" ref={lc}>000</span><u>%</u></b>
         <i id="lf" ref={lf}></i>
       </div>
@@ -69,10 +72,11 @@ export function Preloader() {
   );
 }
 
-/* Background: dark galaxy, drifting glass shards */
+/* Background: dark galaxy, drifting glass shards (snow during the Christmas season) */
 export function Background() {
   const cvRef = useRef(null);
   useEffect(() => {
+    if (xmas) return startSnow(cvRef.current);
     const cv = cvRef.current, c = cv.getContext("2d");
     let W, H, d, SH = [], ST = [], t = 0, ly = scrollY, sv = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
     const R = Math.random;
@@ -168,9 +172,7 @@ export function Nav() {
     pc.current && (pc.current.textContent = Math.round(Math.min(1, Math.max(0, m > 0 ? scrollY / m : 0)) * 100) + "%");
     pn.current && pn.current.classList.toggle("sm", scrollY > 140);
   }), []);
-  return (
-    <nav>
-      <div className="w">
+  const pill = (
         <div className="pn" id="pn" ref={pn}>
           <a className="logo" href="#/">DecaCorpus</a>
           <div className="lks" id="lk">
@@ -184,6 +186,11 @@ export function Nav() {
           </button>
           <div id="sp"></div>
         </div>
+  );
+  return (
+    <nav>
+      <div className="w">
+        {xmas ? <div className="xpn">{pill}<div className="xl" aria-hidden="true"></div></div> : pill}
       </div>
     </nav>
   );
@@ -294,13 +301,14 @@ export function Wordmark() {
     u();
     return () => removeEventListener("scroll", on);
   }, []);
-  return <div className="wm" aria-hidden="true"><b id="wm" ref={b}>DECACORPUS</b></div>;
+  return <div className="wm" aria-hidden="true">{xmas && <Garland />}<b id="wm" ref={b}>DECACORPUS</b></div>;
 }
 
 export function Footer() {
   return (
     <footer>
       <div className="w">
+        {xmas && <p className="xw">Warm wishes for the holidays and a bright 2027.</p>}
         <div className="fcl">
           <div>
             <a className="logo" href="#/">DecaCorpus</a>

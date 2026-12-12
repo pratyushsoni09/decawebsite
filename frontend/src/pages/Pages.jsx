@@ -1,7 +1,7 @@
 // Services, Work, Studio, Insights, Careers and Contact, ported from the prototype's page templates.
 import React, { useEffect, useRef, useState } from "react";
 import { AR, Q, SV, WORK } from "../data/content";
-import { Cards, Cta, Dash, Ico, Svc } from "../components/parts";
+import { Cards, Cta, Ico, Svc } from "../components/parts";
 import { useStore } from "../lib/store";
 import { $$, rt } from "../lib/runtime";
 import { sendContact, sendPollVote } from "../lib/api";
@@ -42,7 +42,7 @@ export function Services() {
   );
 }
 
-/* A project landing in the same two-column layout as the Healthcare CRM concept. */
+/* A project landing: text on the left, screenshot on the right. */
 function Project({ p }) {
   return (
     <section className="sec pg1 pgw" id={"wk-" + p.key}>
@@ -69,18 +69,6 @@ export function Work() {
   return (
     <>
       {WORK.map((p) => <Project key={p.key} p={p} />)}
-      <section className="sec pg1 pgw">
-        <div className="w pgw-g">
-          <div className="pgw-l">
-            <p className="ey">Work / Concept preview</p>
-            <h1>Healthcare <em className="sf">CRM</em></h1>
-            <p className="lead">A connected system for the care journey, bringing patient relationships, workflows and analytics together.</p>
-            <div className="tgs"><span>Custom CRM</span><span>Automation</span><span>Analytics</span></div>
-            <em className="pgw-n">Illustrative concept • Not a delivered case study</em>
-          </div>
-          <Dash />
-        </div>
-      </section>
       <Cta />
     </>
   );

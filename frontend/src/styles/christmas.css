@@ -1,0 +1,60 @@
+/*
+ * Christmas theme. Every rule is scoped to html.xmas, which main.jsx sets from lib/season.js,
+ * so nothing here applies once the season ends. Loaded last; prototype.css stays verbatim.
+ */
+html.xmas{--xg:#e3b65b;--xr:#e0493e}
+
+/* String of lights under the nav pill */
+.xmas .xpn{position:relative;display:flex;max-width:100%}
+.xmas .xl{position:absolute;top:calc(100% - 1px);left:24px;right:24px;height:20px;pointer-events:none}
+.xmas .xl,.xmas .xl:before,.xmas .xl:after{background-repeat:round no-repeat;background-size:96px 20px}
+.xmas .xl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Cpath d='M0 0Q48 20 96 0' fill='none' stroke='%23f2f0ea' stroke-opacity='.35'/%3E%3C/svg%3E")}
+.xmas .xl:before,.xmas .xl:after{content:"";position:absolute;inset:0;animation:xtw 3.2s ease-in-out infinite alternate}
+.xmas .xl:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Cg fill='%23ffd98a'%3E%3Ccircle cx='16' cy='8.5' r='6' opacity='.22'/%3E%3Ccircle cx='16' cy='8.5' r='3'/%3E%3Ccircle cx='64' cy='12' r='6' opacity='.22'/%3E%3Ccircle cx='64' cy='12' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.xmas .xl:after{animation-delay:-3.2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='20'%3E%3Cg fill='%23ffe9c2'%3E%3Ccircle cx='32' cy='12' r='6' opacity='.22'/%3E%3Ccircle cx='32' cy='12' r='3'/%3E%3Ccircle cx='80' cy='8.5' r='6' opacity='.22'/%3E%3Ccircle cx='80' cy='8.5' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+@keyframes xtw{from{opacity:1}to{opacity:.35}}
+
+/* Full-width string of lights: top of every page, and above the footer wordmark */
+.xmas .xg{position:absolute;top:0;left:0;right:0;height:46px;pointer-events:none}
+.xmas .xg-top{z-index:2;top:-4px}
+.xmas .xg,.xmas .xg:before,.xmas .xg:after{background-repeat:round no-repeat;background-size:200px 46px}
+.xmas .xg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46'%3E%3Cpath d='M0 0Q100 56 200 0' fill='none' stroke='%23f2f0ea' stroke-opacity='.3'/%3E%3C/svg%3E")}
+.xmas .xg:before,.xmas .xg:after{content:"";position:absolute;inset:0;animation:xtw 4s ease-in-out infinite alternate}
+.xmas .xg:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46'%3E%3Cg fill='%23ffd98a'%3E%3Ccircle cx='20' cy='14' r='9' opacity='.2'/%3E%3Ccircle cx='20' cy='14' r='3.6'/%3E%3Ccircle cx='100' cy='32' r='9' opacity='.2'/%3E%3Ccircle cx='100' cy='32' r='3.6'/%3E%3Ccircle cx='180' cy='14' r='9' opacity='.2'/%3E%3Ccircle cx='180' cy='14' r='3.6'/%3E%3C/g%3E%3C/svg%3E")}
+.xmas .xg:after{animation-delay:-4s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46'%3E%3Cg fill='%23ee5a4e'%3E%3Ccircle cx='60' cy='27.5' r='9' opacity='.25'/%3E%3Ccircle cx='60' cy='27.5' r='3.6'/%3E%3C/g%3E%3Cg fill='%23fff3da'%3E%3Ccircle cx='140' cy='27.5' r='9' opacity='.2'/%3E%3Ccircle cx='140' cy='27.5' r='3.6'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Softer vignette, so the background trees at the edges stay clear */
+.xmas .bgz:after{background:radial-gradient(ellipse at 50% 40%,transparent 45%,#00000059 100%)}
+
+/* Hero: on wide screens, open a gap between the text and the slideshow so the background tree
+   (placed by lib/tree.js) stands clear of both */
+@media(min-width:1180px){
+  .xmas .hero .hg{grid-template-columns:minmax(0,400px) minmax(0,1fr);column-gap:clamp(200px,18vw,260px)}
+  .xmas .hero .stk{left:68%;white-space:nowrap}
+}
+
+/* Slightly brighter small print over the background tree; light panels keep the original */
+html.xmas{--mu:#b5b1a5}
+.xmas .lm,.xmas .fp,.xmas .mp,.xmas .pp{--mu:#9a968a}
+
+/* Hero: room for the lights, and a red full stop */
+.xmas .hero{padding-top:clamp(106px,13vh,128px)}
+.xmas .hero h1 .xr{font-style:normal;color:var(--xr)}
+
+/* Gold highlights (the cream call-to-action section keeps its own dark accents) */
+.xmas #sp,.xmas .ld i,.xmas .nxp i{background:var(--xg)}
+.xmas .ey:before{background:var(--xg)}
+.xmas .cta2.lm .ey:before,.xmas .mp .ey:before,.xmas .std2 .stdp2 .ey:before{background:#b3261e}
+.xmas .chn button.on i,.xmas .chn button:hover i{background:var(--xg)}
+.xmas .b:hover{box-shadow:0 10px 30px -10px #e3b65bcc}
+.xmas .mbtn:hover,.xmas .mcta:hover{background:var(--xg)}
+.xmas .lks a:hover,.xmas .lks a[aria-current],.xmas footer a:hover,.xmas .fcl a:not(.logo):hover{color:var(--xg)}
+
+/* Footer: snow resting on every ledge of the wordmark, and the holiday wish */
+.xmas .wm b{background-color:#8d897d!important;filter:drop-shadow(0 -.045em 0 #fff)}
+.xmas .wm{padding-top:clamp(60px,6vw,88px)}
+.xmas .xw{margin:0 0 36px;font:500 clamp(18px,2vw,24px)/1.35 var(--d);letter-spacing:-.01em;color:var(--tx)}
+.xmas .xw:before{content:"";display:block;width:36px;height:2px;margin-bottom:16px;background:var(--xg)}
+
+/* prototype.css stops animations on elements only, so the lights' pseudo-elements need their own rule */
+@media(prefers-reduced-motion:reduce){.xmas .xl:before,.xmas .xl:after,.xmas .xg:before,.xmas .xg:after{animation:none}}

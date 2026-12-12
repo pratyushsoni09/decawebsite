@@ -1,5 +1,5 @@
 /*
- * Additions for the Work projects (Haven, TeraShoes). Loaded after prototype.css,
+ * Additions for the Work projects (MEDSetup, Aurevia One, TeraShoes). Loaded after prototype.css,
  * which stays verbatim. Reuses the existing card tokens: 16px radius, #262624 line,
  * #111110 surface, the 0.3s / 0.4s smooth-out timings and the cream accent.
  */
@@ -15,7 +15,7 @@
 .pgw .wk-cta{margin-top:26px}
 
 /* Home: project cards ahead of the Healthcare CRM concept */
-.wk-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,40px)}
+.wk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,40px)}
 a.kc.wk-c{display:flex;flex-direction:column;gap:14px;color:inherit;text-decoration:none}
 .wk-c .wk-shot{box-shadow:none}
 .wk-c h3{margin:6px 0 0}
@@ -28,3 +28,10 @@ a.kc.wk-c{display:flex;flex-direction:column;gap:14px;color:inherit;text-decorat
   .pgw .wk-shot{margin-top:28px}
   .wk-g{grid-template-columns:1fr}
 }
+
+/* Long one-word project names must fit a phone; overrides the fixed 72px in prototype.css */
+@media(max-width:560px){.pgw .pgw-l h1{font-size:clamp(48px,16vw,64px)!important}}
+
+/* Care / OS panel: its tabs scroll sideways on small screens; hide the bright system scrollbar */
+.cos aside{scrollbar-width:none}
+.cos aside::-webkit-scrollbar{display:none}

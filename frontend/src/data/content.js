@@ -55,20 +55,34 @@ export const NM = { home: "Home", services: "Services", work: "Work", studio: "S
 export const ORD = ["home", "services", "work", "studio", "insights", "careers", "contact"];
 export const href = (k) => (k === "home" ? "#/" : "#/" + k);
 
-/* Work projects shown before the Healthcare CRM concept (Work page and Home).
+/* Work projects (Work page, and Home ahead of the Healthcare CRM concept).
    Copy is drawn from the projects' own code bases in /Work. */
 export const WORK = [
   {
-    key: "haven",
+    key: "medsetup",
+    eyebrow: "Work / Healthcare CRM",
+    title: "MEDSetup",
+    lead: "Clinic management software for Indian clinics. Front desk and live queue, digital prescriptions with allergy checks, AI lab report scanning and billing, all in one patient chart.",
+    tags: ["Clinic CRM", "AI report scanning", "SaaS"],
+    note: "Live product • Screen shows sample data",
+    img: "/assets/images/work/medsetup.webp",
+    alt: "MEDSetup website hero: the headline Your whole clinic, one chart at a time, beside the clinic dashboard",
+    pos: "50% 0%",
+    card: "One system for a clinic’s front desk, prescriptions, lab reports and billing.",
+    link: ["https://www.medsetup.in/", "Visit MEDSetup"],
+  },
+  {
+    key: "aurevia",
     eyebrow: "Work / Real estate showcase",
-    title: "Haven",
-    lead: "A walkable 3D residence. The Oak Mansion is presented room by room, with floor plans that open straight into the model and a first-person tour on web, iOS and Android.",
-    tags: ["3D walkthrough", "Floor plans", "iOS & Android"],
-    note: "Illustrative residence • Renders are AI-generated",
-    img: "/assets/images/work/haven.webp",
-    alt: "Haven website hero: The Oak Mansion, a two-storey oak and ivory house at dusk",
-    pos: "0% 50%",
-    card: "Five bedrooms over two floors, presented as a website and a walkable 3D model.",
+    title: "Aurevia One",
+    lead: "An interactive 3D presentation of a mixed-use building. Explore it floor by floor, compare four home types, pick from 96 residences and walk through furnished interiors in the browser.",
+    tags: ["Interactive 3D", "Home finder", "Walkthrough"],
+    note: "Concept building • All figures are illustrative",
+    img: "/assets/images/work/aurevia.webp",
+    alt: "Aurevia One website hero: a residential tower above street-level shops in evening light",
+    pos: "50% 50%",
+    card: "A 14-storey building you can explore floor by floor, then step inside its homes.",
+    link: ["https://aurevia-one-nine.vercel.app/", "Explore the building"],
   },
   {
     key: "terashoes",
