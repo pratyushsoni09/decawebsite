@@ -167,7 +167,7 @@ function Philosophy() {
       <div className="w">
         <div className="two phl">
           <div>
-            <p className="ey">04 / Our philosophy</p>
+            <p className="ey">03 / Our philosophy</p>
             <h2 className="tm">Technology should feel <em className="sf">simple.</em></h2>
             <p className="ph" id="ph" ref={ph}>
               {PH.map((w, k) => <React.Fragment key={k}>{k ? " " : ""}<span className={k < n ? "on" : ""}>{w}</span></React.Fragment>)}
@@ -221,7 +221,7 @@ function Process() {
         <div className="gw" id="gw" aria-hidden="true">{cur[0]}</div>
         <div className="w pg">
           <div>
-            <p className="ey">05 / How we get there</p>
+            <p className="ey">04 / How we get there</p>
             <h2 style={{ marginBottom: 34, fontSize: "clamp(30px,4vw,56px)" }}>A clear path through complexity.</h2>
             <ol className="pl" id="pl" style={ps < 0 ? undefined : { "--i": ps }}>
               {P.map((x, i) => (
@@ -255,7 +255,7 @@ function Film() {
   return (
     <section className="sec" style={{ paddingTop: 0 }}>
       <div className="w">
-        <p className="ey">08 / Studio film</p>
+        <p className="ey">07 / Studio film</p>
         <h2>Studio film preview</h2>
         <p style={{ marginTop: 14 }}>A closer look at how we think, design and build.</p>
         <div className="fc">
@@ -332,14 +332,6 @@ export function Home() {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="w">
-          <div className="two" style={{ alignItems: "end" }}><div><p className="ey">03 / Selected concept</p></div><h2>Healthcare CRM</h2></div>
-          <Dash />
-          <p className="ey" style={{ margin: "14px 0 0", textTransform: "uppercase" }}>Concept preview • All interface data is illustrative</p>
-        </div>
-      </section>
-
       <Philosophy />
       <Process />
 
@@ -347,7 +339,7 @@ export function Home() {
         <div className="w">
           <div className="two" style={{ gridTemplateColumns: "1.3fr 1fr", alignItems: "end" }}>
             <div>
-              <p className="ey">06 / Built on strong foundations</p>
+              <p className="ey">05 / Built on strong foundations</p>
               <h2 style={{ fontSize: "clamp(32px,4.6vw,64px)" }}>The right tools. Not just the <em className="sf">latest.</em></h2>
             </div>
             <p>We choose technology around the product, the people using it and the system it needs to become.</p>
@@ -365,7 +357,7 @@ export function Home() {
 
       <section className="sec" id="persp">
         <div className="w">
-          <p className="ey">07 / Ideas in progress</p>
+          <p className="ey">06 / Ideas in progress</p>
           <div className="two" style={{ gridTemplateColumns: "1fr auto", alignItems: "end" }}>
             <h2>A different <em className="sf">perspective.</em></h2>
             <a className="b g" href="#/insights">Explore Insights</a>

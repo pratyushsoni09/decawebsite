@@ -55,7 +55,7 @@ export const NM = { home: "Home", services: "Services", work: "Work", studio: "S
 export const ORD = ["home", "services", "work", "studio", "insights", "careers", "contact"];
 export const href = (k) => (k === "home" ? "#/" : "#/" + k);
 
-/* Work projects (Work page, and Home ahead of the Healthcare CRM concept).
+/* Work projects (Work page and Home).
    Copy is drawn from the projects' own code bases in /Work. */
 export const WORK = [
   {

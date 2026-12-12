@@ -70,9 +70,10 @@ export function createHandler({ send = sendMail, env = process.env, allow = crea
     // Hidden field that only bots fill in: accept quietly, send nothing.
     if (body.website) return reply(201, { ok: true });
     if (!allow(String(req.headers["x-forwarded-for"] || "").split(",")[0].trim())) return reply(429, { ok: false, error: "Too many requests" });
-    if (!env.SMTP_USER || !env.SMTP_PASS) {
-      console.error("[contact] SMTP_USER or SMTP_PASS is not set; enquiry not sent");
-      return reply(503, { ok: false, error: "Email is not set up" });
+    const missing = ["SMTP_USER", "SMTP_PASS"].filter((k) => !env[k]?.trim());
+    if (missing.length) {
+      console.error("[contact] enquiry not sent; missing settings:", missing.join(", "));
+      return reply(503, { ok: false, error: "Email is not set up", missing }); // names only, never values
     }
     try {
       await send(composeEnquiry(data, { from: env.SMTP_USER, to: env.CONTACT_TO || "hello@decacorpus.com" }), env);

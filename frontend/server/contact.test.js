@@ -11,7 +11,7 @@ async function call(body, { method = "POST", env = ENV, send, allow } = {}) {
   const sent = [], res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = JSON.parse(b); } };
   const req = { method, headers: { "x-forwarded-for": "1.2.3.4" }, get body() { if (body instanceof Error) throw body; return body; } };
   await createHandler({ env, allow, send: send || (async (m) => { sent.push(m); }) })(req, res);
-  return { status: res.statusCode, ok: res.body.ok, sent };
+  return { status: res.statusCode, ok: res.body.ok, body: res.body, sent };
 }
 
 test("a valid enquiry is emailed to the studio, with replies going to the visitor", async () => {
@@ -29,6 +29,14 @@ test("it never claims success when the email was not sent", async () => {
   const quiet = console.error; console.error = () => {};
   try {
     assert.deepEqual([(await call(GOOD, { env: {} })).status, (await call(GOOD, { send: async () => { throw new Error("down"); } })).status], [503, 502]);
+  } finally { console.error = quiet; }
+});
+
+test("a missing or blank setting is named, without showing any value", async () => {
+  const quiet = console.error; console.error = () => {};
+  try {
+    const r = await call(GOOD, { env: { SMTP_USER: "site@example.com", SMTP_PASS: "  " } });
+    assert.deepEqual(r.body, { ok: false, error: "Email is not set up", missing: ["SMTP_PASS"] });
   } finally { console.error = quiet; }
 });
 
