@@ -33,7 +33,22 @@ python -m pytest backend
 - The only runtime dependency besides React is `lenis@1.1.20`, the same smooth-scroll library and version the prototype loads.
 - Visible prototype quirks are replicated on purpose (for example "Start a saas product project"). Part D of the plan lists them, with optional fixes.
 
+## Contact form
+
+On the live site, `POST /api/contact-submissions` is a Vercel function (`frontend/api/contact-submissions.js`, logic in `frontend/server/contact.js`). It emails each enquiry through a mailbox and stores nothing. Set these in the Vercel project, then redeploy:
+
+| Variable | Value |
+| --- | --- |
+| `SMTP_USER` | The Google Workspace address that sends the mail |
+| `SMTP_PASS` | An app password for that account (not its normal password) |
+| `CONTACT_TO` | Optional. Where enquiries go; `hello@decacorpus.com` by default |
+| `SMTP_HOST`, `SMTP_PORT` | Optional. For a provider other than Google |
+
+Until they are set, the form tells visitors that sending failed and offers a pre-filled email. Tests: `node --test frontend/server/contact.test.js`.
+
 ## Backend
+
+The FastAPI backend is for local development; it is not deployed with the live site.
 
 There is no database (project decision). Contact submissions and poll votes are appended to `backend/data/*.jsonl` (git-ignored). Content endpoints serve `backend/app/data/content.json`. After editing `content.js`, regenerate that file:
 

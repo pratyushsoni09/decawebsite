@@ -35,3 +35,9 @@ a.kc.wk-c{display:flex;flex-direction:column;gap:14px;color:inherit;text-decorat
 /* Care / OS panel: its tabs scroll sideways on small screens; hide the bright system scrollbar */
 .cos aside{scrollbar-width:none}
 .cos aside::-webkit-scrollbar{display:none}
+
+/* Contact form: messages, and the hidden field that catches bots */
+.cc .fp .fp-e{margin:14px 0 0;color:#a3211a;font-size:15px;line-height:1.5}
+.cc .fp .fp-e a{color:inherit;font-weight:600}
+.cc .fp input[aria-invalid=true]{border-color:#a3211a}
+.cc .fp .fp-hp{position:absolute;left:-9999px;width:1px;height:1px;padding:0;opacity:0}

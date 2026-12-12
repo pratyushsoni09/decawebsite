@@ -4,7 +4,7 @@ import { AR, Q, SV, WORK } from "../data/content";
 import { Cards, Cta, Ico, Svc } from "../components/parts";
 import { useStore } from "../lib/store";
 import { $$, rt } from "../lib/runtime";
-import { sendContact, sendPollVote } from "../lib/api";
+import { contactMailto, sendContact, sendPollVote } from "../lib/api";
 
 /* Icons used by the Studio and Careers cards (verbatim paths) */
 const IC = {
@@ -230,12 +230,15 @@ export function Careers() {
   );
 }
 
-/* Contact: 6-step wizard. Answers live in rt.ans and survive page changes, as in the prototype. */
+/* Contact: 6-step wizard. Answers live in rt.ans and survive page changes, as in the prototype.
+   It only says thanks once the server confirms the enquiry was sent. */
+const EMAIL = /^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]+$/; // same rule as server/contact.js
 function Wizard() {
   const { pick } = useStore();
   const [qn, setQn] = useState(0);
-  const [done, setDone] = useState(false);
-  const inp = useRef(null), focusNext = useRef(false);
+  const [done, setDone] = useState(null); // { name, email } once sent
+  const [status, setStatus] = useState(""); // "", "email" (invalid address), "sending" or "failed"
+  const inp = useRef(null), trap = useRef(null), focusNext = useRef(false);
   const q = Q[qn];
 
   useEffect(() => {
@@ -243,19 +246,38 @@ function Wizard() {
     focusNext.current = false;
   }, [qn]);
 
+  /* Keep a message that appears below the fold (phones) in view */
+  useEffect(() => {
+    if (status !== "email" && status !== "failed") return;
+    const e = inp.current, y = e.getBoundingClientRect().bottom + 110 - innerHeight;
+    if (y > 0) rt.ln ? rt.ln.scrollTo(scrollY + y + 60) : scrollTo(0, scrollY + y + 60);
+  }, [status]);
+
   const save = () => { rt.ans[qn] = inp.current ? inp.current.value : ""; };
-  const next = () => {
-    save();
-    if (qn < 5) { focusNext.current = true; setQn(qn + 1); }
-    else { setDone(true); sendContact(rt.ans); }
+  const send = async () => {
+    setStatus("sending");
+    const ok = await sendContact(rt.ans, trap.current ? trap.current.value : "");
+    if (!ok) { setStatus("failed"); return; }
+    setDone({ name: (rt.ans[0] || "").trim(), email: rt.ans[1].trim() });
+    rt.ans = [];
   };
-  const prev = () => { save(); if (qn > 0) setQn(qn - 1); };
+  const next = () => {
+    if (status === "sending") return;
+    save();
+    if (qn === 1 && !EMAIL.test(rt.ans[1].trim())) { setStatus("email"); inp.current.focus(); return; }
+    setStatus("");
+    if (qn < 5) { focusNext.current = true; setQn(qn + 1); }
+    else send();
+  };
+  const prev = () => { if (status === "sending") return; save(); setStatus(""); if (qn > 0) setQn(qn - 1); };
 
   if (done) {
     return (
       <form className="fp" id="fm" noValidate onSubmit={(e) => e.preventDefault()}>
-        <h3 style={{ fontSize: 34 }}>Thanks{rt.ans[0] ? ", " + rt.ans[0] : ""}. We’ll be in touch.</h3>
-        <p style={{ marginTop: 12 }}>This prototype doesn’t send messages yet.</p>
+        <div role="status">
+          <h3 style={{ fontSize: 34 }}>Thanks{done.name ? ", " + done.name : ""}. We’ll be in touch.</h3>
+          <p style={{ marginTop: 12 }}>Your message is with us. We’ll reply to {done.email}.</p>
+        </div>
       </form>
     );
   }
@@ -266,11 +288,18 @@ function Wizard() {
       <div id="q" key={qn}>
         <h3>{q[0]}</h3>
         <label htmlFor="a">{q[1]}</label>
-        <input id="a" ref={inp} type={q[4]} placeholder={q[2]} defaultValue={rt.ans[qn] || (qn === 3 ? SV[pick][2] : "")} autoComplete="off" />
+        <input id="a" ref={inp} type={q[4]} placeholder={q[2]} defaultValue={rt.ans[qn] || (qn === 3 ? SV[pick][2] : "")} maxLength={[200, 254, 200, 2000, 200, 5000][qn]}
+          autoComplete={["name", "email", "organization", "off", "off", "off"][qn]} readOnly={status === "sending"}
+          aria-invalid={status === "email"} aria-describedby={status === "email" ? "fe" : undefined} onChange={() => status && setStatus("")} />
+      </div>
+      <input className="fp-hp" ref={trap} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <div role="alert">
+        {status === "email" && <p className="fp-e" id="fe">Enter a valid email so we can reply, like you@company.com.</p>}
+        {status === "failed" && <p className="fp-e">Your message didn’t send. Try again, or <a href={contactMailto(rt.ans)}>email it to us</a> with your answers filled in.</p>}
       </div>
       <div className="nv">
         <button type="button" className="pvb" id="pv2" disabled={qn === 0} onClick={prev}>← Previous</button>
-        <button type="button" className="b" id="nx2" onClick={next}>{qn === 5 ? "Send" : "Next"}</button>
+        <button type="button" className="b" id="nx2" onClick={next} aria-disabled={status === "sending"}>{status === "sending" ? "Sending…" : qn < 5 ? "Next" : status === "failed" ? "Try again" : "Send"}</button>
       </div>
     </form>
   );
