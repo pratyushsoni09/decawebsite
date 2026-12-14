@@ -2,7 +2,7 @@
  * Christmas theme. Every rule is scoped to html.xmas, which main.jsx sets from lib/season.js,
  * so nothing here applies once the season ends. Loaded last; prototype.css stays verbatim.
  */
-html.xmas{--xg:#e3b65b;--xr:#e0493e}
+html.xmas{--xg:#e3b65b;--xd:#a97c2c}
 
 /* String of lights under the nav pill */
 .xmas .xpn{position:relative;display:flex;max-width:100%}
@@ -21,9 +21,26 @@ html.xmas{--xg:#e3b65b;--xr:#e0493e}
 .xmas .xg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46'%3E%3Cpath d='M0 0Q100 56 200 0' fill='none' stroke='%23f2f0ea' stroke-opacity='.3'/%3E%3C/svg%3E")}
 .xmas .xg:before,.xmas .xg:after{content:"";position:absolute;inset:0;animation:xtw 4s ease-in-out infinite alternate}
 .xmas .xg:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46'%3E%3Cg fill='%23ffd98a'%3E%3Ccircle cx='20' cy='14' r='9' opacity='.2'/%3E%3Ccircle cx='20' cy='14' r='3.6'/%3E%3Ccircle cx='100' cy='32' r='9' opacity='.2'/%3E%3Ccircle cx='100' cy='32' r='3.6'/%3E%3Ccircle cx='180' cy='14' r='9' opacity='.2'/%3E%3Ccircle cx='180' cy='14' r='3.6'/%3E%3C/g%3E%3C/svg%3E")}
-.xmas .xg:after{animation-delay:-4s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46'%3E%3Cg fill='%23ee5a4e'%3E%3Ccircle cx='60' cy='27.5' r='9' opacity='.25'/%3E%3Ccircle cx='60' cy='27.5' r='3.6'/%3E%3C/g%3E%3Cg fill='%23fff3da'%3E%3Ccircle cx='140' cy='27.5' r='9' opacity='.2'/%3E%3Ccircle cx='140' cy='27.5' r='3.6'/%3E%3C/g%3E%3C/svg%3E")}
+.xmas .xg:after{animation-delay:-4s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='46'%3E%3Cg fill='%23ffc868'%3E%3Ccircle cx='60' cy='27.5' r='9' opacity='.25'/%3E%3Ccircle cx='60' cy='27.5' r='3.6'/%3E%3C/g%3E%3Cg fill='%23fff3da'%3E%3Ccircle cx='140' cy='27.5' r='9' opacity='.2'/%3E%3Ccircle cx='140' cy='27.5' r='3.6'/%3E%3C/g%3E%3C/svg%3E")}
 
-/* Softer vignette, so the background trees at the edges stay clear */
+/* Ornaments hanging from the top of the page, either side of the menu */
+.xmas .xo{position:absolute;inset:0 0 auto;height:0;z-index:2;pointer-events:none}
+.xmas .xo>svg[class]{position:absolute;top:-2px;overflow:visible;transform-origin:50% 0;animation:xsw 5.5s ease-in-out infinite alternate}
+@keyframes xsw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media(max-width:1240px){.xmas .xo .xo-3{display:none}}
+@media(max-width:1100px){.xmas .xo .xo-2{display:none}}
+@media(max-width:360px){.xmas .xo{left:-8px;right:-8px}}
+
+/* Snow resting on the menu, the hero slideshow and the project cards */
+.xmas .xpn:before,.xmas .hg:after,.xmas .wk-c:before{content:"";position:absolute;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath fill='%23f6f8fa' d='M0 12V8C14 3 26 2 40 5C54 0 72 0 88 4C102 1 118 2 130 5C142 3 152 5 160 8V12C154 12 151 16 147 16C143 16 141 12 134 12H105C99 12 98 19 93 19C88 19 87 12 81 12H59C53 12 52 15 48 15C44 15 43 12 36 12H0Z'/%3E%3C/svg%3E") 0 0/160px 20px round no-repeat;-webkit-mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 16px),#0000);mask:linear-gradient(90deg,#0000,#000 16px calc(100% - 16px),#0000)}
+.xmas .xpn:before{z-index:1;top:-6px;left:22px;right:22px;height:12px;background-size:96px 12px}
+.xmas .hg{position:relative}
+.xmas .hg:after{grid-area:1/2;z-index:2;left:12px;right:12px;top:-11px;height:20px;transform:translateY(calc((1 - var(--sls,1))*27vh)) scaleX(var(--sls,1))}
+.xmas .wk-c{position:relative}
+.xmas .wk-c:before{top:-11px;left:12px;right:12px;height:20px}
+@media(max-width:860px){.xmas .hg:after{grid-area:2/1}}
+
+/* Softer vignette, so the background scene stays clear at the edges */
 .xmas .bgz:after{background:radial-gradient(ellipse at 50% 40%,transparent 45%,#00000059 100%)}
 
 /* Hero: on wide screens, open a gap between the text and the slideshow so the background tree
@@ -37,14 +54,15 @@ html.xmas{--xg:#e3b65b;--xr:#e0493e}
 html.xmas{--mu:#b5b1a5}
 .xmas .lm,.xmas .fp,.xmas .mp,.xmas .pp{--mu:#9a968a}
 
-/* Hero: room for the lights, and a red full stop */
+/* Hero: room for the lights, and a gold full stop */
 .xmas .hero{padding-top:clamp(106px,13vh,128px)}
-.xmas .hero h1 .xr{font-style:normal;color:var(--xr)}
+.xmas .hero .b.g{background:#0c0c0cf0} /* the village passes behind it on short screens */
+.xmas .hero h1 .xr{font-style:normal;color:var(--xg)}
 
 /* Gold highlights (the cream call-to-action section keeps its own dark accents) */
 .xmas #sp,.xmas .ld i,.xmas .nxp i{background:var(--xg)}
 .xmas .ey:before{background:var(--xg)}
-.xmas .cta2.lm .ey:before,.xmas .mp .ey:before,.xmas .std2 .stdp2 .ey:before{background:#b3261e}
+.xmas .cta2.lm .ey:before,.xmas .mp .ey:before,.xmas .std2 .stdp2 .ey:before{background:var(--xd)}
 .xmas .chn button.on i,.xmas .chn button:hover i{background:var(--xg)}
 .xmas .b:hover{box-shadow:0 10px 30px -10px #e3b65bcc}
 .xmas .mbtn:hover,.xmas .mcta:hover{background:var(--xg)}

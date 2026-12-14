@@ -3,7 +3,7 @@ import Lenis from "lenis";
 import { useStore } from "./lib/store";
 import { $, $$, emitScroll, onScroll, rm, rt } from "./lib/runtime";
 import { Background, ChapterDots, Cursor, Curtain, Drawer, Footer, Menu, Nav, NextBar, Preloader, Wordmark } from "./components/shell";
-import { Garland } from "./components/christmas";
+import { Garland, Ornaments } from "./components/christmas";
 import { xmas } from "./lib/season";
 import { Home } from "./pages/Home";
 import { Careers, Contact, Insights, Services, Studio, Work } from "./pages/Pages";
@@ -55,6 +55,7 @@ function ex() {
   if (!hs) return;
   const sl0 = $("#sl");
   sl0 && (sl0.style.scale = 1 - Math.min(.08, y / 5000));
+  sl0 && xmas && sl0.parentNode.style.setProperty("--sls", 1 - Math.min(.08, y / 5000)); // keeps the snow on top of the card
   const hh = hs.offsetHeight;
   $(".hero h1").style.translate = `0 ${-y * .08}px`;
   const hg = $(".hg");
@@ -124,7 +125,7 @@ export default function App() {
     <>
       <Preloader />
       <Background />
-      {xmas && <Garland className="xg-top" />}
+      {xmas && <><Garland className="xg-top" /><Ornaments /></>}
       <Nav />
       <Menu />
       <ChapterDots />

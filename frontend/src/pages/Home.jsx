@@ -93,7 +93,7 @@ function Hero() {
       <span className="dc d2" style={{ right: "34%", top: "24%", "--f": "100px" }}>AI</span>
       <span className="dc d3" style={{ right: "3%", top: "50%", "--f": "-100px" }}>SaaS</span>
       <div className="w">
-        <div className="cn"><span className="ey">{xmas ? "Season’s greetings from DecaCorpus" : "Deca Corpus / Digital technology studio"}</span></div>
+        <div className="cn"><span className="ey">{xmas ? "Merry Christmas from DecaCorpus" : "Deca Corpus / Digital technology studio"}</span></div>
         <div className="hh">
           <h1><span><b>Build</b></span><span><b>what’s</b></span><span className="sg"><b><em className="sf">next{xmas ? <i className="xr">.</i> : "."}</em></b></span></h1>
           <span className="stk" aria-hidden="true">Systems, not silos.</span>

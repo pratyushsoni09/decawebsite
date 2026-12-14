@@ -4,11 +4,35 @@
 const TAU = Math.PI * 2;
 /* Tiers, top to bottom: [apex y, base y, half width] */
 const TIERS = [[.05, .31, .135], [.18, .52, .2], [.35, .73, .262], [.53, .93, .32]];
-const GREEN = ["#17402b", "#205438", "#2b6b49", "#235a3d"];
-const BULBS = ["255,217,138", "238,90,78", "255,243,218"];
+/* A frosted silver fir: cool silver facets, gold garlands, gold and pearl baubles */
+const SILVER = ["#63666e", "#7f828b", "#a3a6ae", "#8b8e97"];
+const BULBS = ["255,217,138", "255,246,226", "255,200,104"];
 const PAD = .06, HALF = .38;
 
 const surface = ([a, b, w], u) => a + (b - a) * Math.abs(u) / w;
+
+function bauble(g, x, y, r, gold) {
+  const f = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+  f.addColorStop(0, gold ? "#fff0c4" : "#ffffff");
+  f.addColorStop(.45, gold ? "#e3b65b" : "#e4e6ea");
+  f.addColorStop(1, gold ? "#94691f" : "#9a9da6");
+  g.fillStyle = f;
+  g.beginPath();
+  g.arc(x, y, r, 0, TAU);
+  g.fill();
+}
+
+/* x is the left edge; gifts stand on the same line as the trunk */
+function gift(g, x, w, h, box, ribbon) {
+  const y = 1 - h, m = x + w / 2;
+  g.fillStyle = box;
+  g.fillRect(x, y, w, h);
+  g.fillStyle = "rgba(0,0,0,.12)";
+  g.fillRect(x, y + h * .24, w, h * .05);
+  g.fillStyle = ribbon;
+  g.fillRect(m - w * .07, y, w * .14, h);
+  for (const s of [-1, 1]) { g.beginPath(); g.ellipse(m + s * w * .13, y - .009, w * .15, .0095, s * -.4, 0, TAU); g.fill(); }
+}
 
 export function createTree({ x, h, alpha }) {
   const sprite = document.createElement("canvas"), g = sprite.getContext("2d");
@@ -25,12 +49,12 @@ export function createTree({ x, h, alpha }) {
     sprite.width = HALF * 2 * scale;
     sprite.height = (1 + PAD) * scale;
     g.setTransform(scale, 0, 0, scale, HALF * scale, PAD * scale);
-    g.fillStyle = "#3d2c20";
+    g.fillStyle = "#4b453f";
     g.fillRect(-.028, .9, .056, .1);
     [...TIERS.keys()].reverse().forEach((i) => {
       const [a, b, w] = TIERS[i];
       const xs = [-w, -w * .42, w * .12, w * .6, w], ys = [b - .022, b + .016, b + .024, b + .012, b - .026];
-      GREEN.forEach((f, j) => {
+      SILVER.forEach((f, j) => {
         g.beginPath();
         g.moveTo(0, a);
         g.lineTo(xs[j], ys[j]);
@@ -42,14 +66,29 @@ export function createTree({ x, h, alpha }) {
         g.lineWidth = .002;
         g.stroke();
       });
-      g.fillStyle = "#e9edee";
+      // gold garland
+      const l = .62, q = .86, X = (t) => w * t * .96, Y = (t) => a + (b - a) * t;
+      for (const [color, width] of [["#a97c2c", .0085], ["#f0cf85", .0035]]) {
+        g.strokeStyle = color;
+        g.lineWidth = width;
+        g.beginPath();
+        g.moveTo(-X(l), Y(l));
+        g.quadraticCurveTo(0, Y(q) + .045, X(q), Y(q) - .012);
+        g.stroke();
+      }
+      g.fillStyle = "#fbfcfd";
       for (const s of drifts[i]) {
         const u = s.side * w * s.t * .95, r = s.r * k * (.55 + .6 * s.t);
         g.beginPath();
         g.arc(u, surface(TIERS[i], u) + .004, r, 0, TAU);
         g.fill();
       }
+      // baubles on the branch tips
+      xs.forEach((x, j) => bauble(g, x * .94, ys[j] + .004, .0125 + .003 * (j % 2), (i + j) % 2 === 0));
     });
+    gift(g, -.2, .13, .075, "#f2f0ea", "#d3a245");
+    gift(g, .085, .1, .1, "#d3a245", "#fff6e0");
+    gift(g, -.31, .09, .055, "#3a3c44", "#e3b65b");
   }
 
   return {
@@ -95,9 +134,9 @@ export function createTree({ x, h, alpha }) {
 
 /* Places the tree in the gap christmas.css opens in the hero (400px text column, 18vw gap). */
 export function plant(vw, vh) {
-  if (vw <= 860) return createTree({ x: vw * .86, h: Math.min(vh * .42, 400), alpha: .8 });
+  if (vw <= 860) return createTree({ x: vw * .9, h: Math.min(vh * .4, 380), alpha: vw < 360 ? .35 : .8 });
   const h = Math.min(vh * .76, 780);
-  if (vw < 1180) return createTree({ x: vw / 2 - 80, h, alpha: .9 });
+  if (vw < 1180) return createTree({ x: vw / 2 - 60, h, alpha: .4 }); // no gap at these widths, so it stays faint behind the text
   const pad = Math.max((vw - 1160) / 2, 64), gap = Math.min(260, Math.max(200, vw * .18));
   return createTree({ x: pad + 400 + gap / 2, h, alpha: 1 });
 }

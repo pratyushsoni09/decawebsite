@@ -1,14 +1,15 @@
-// Christmas background, drawn on the same canvas as the glass shards: one large tree, falling snow and
-// a few big flakes. Snow drifts sideways in a slow wind; some of it lands on the branches, slides
+// Christmas background, drawn on the same canvas as the glass shards: a winter night (lib/scene.js),
+// one large tree (lib/tree.js), falling snow and a few big flakes. Snow drifts sideways in a slow wind; some of it lands on the branches, slides
 // outwards and drops off the edge. Like the shards, it moves with the mouse and with scrolling.
 import { rm, routeKey } from "./runtime.js";
+import { createScene } from "./scene.js";
 import { plant } from "./tree.js";
 
 const TAU = Math.PI * 2;
 
 export function startSnow(cv) {
-  const c = cv.getContext("2d"), R = Math.random;
-  let W, H, d, vw = 0, snow = [], tree, t = 0, ly = scrollY, sv = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = 0, fade = 1;
+  const c = cv.getContext("2d"), R = Math.random, scene = createScene();
+  let W, H, d, vw = 0, snow = [], tree, t = 0, ly = scrollY, sv = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = 0, fade = 1, last = 0, step = 1; // step: 1 at 60 frames a second, so speed is the same on any screen
 
   const make = (flake) => {
     const z = .25 + R() * .75;
@@ -64,10 +65,11 @@ export function startSnow(cv) {
     glow(W * .02, H * .52, H * .7, .07);
     glow(W * .99, H * .3, H * .5, .05);
     const ox = mx * 16 * d, depth = rm ? 1 : Math.min(1, .5 + t / 60);
-    const k = tree.h * d, X0 = tree.x * d + ox, Y0 = H - k;
+    const k = tree.h * d, X0 = tree.x * d + ox, Y0 = H * .982 - k;
     // Clear at the top of Home, where the layout leaves room for it; quieter wherever text runs over it
-    const want = routeKey() === "home" ? 1 - .55 * Math.min(1, scrollY / (innerHeight * .8)) : .45;
+    const want = routeKey() === "home" ? 1 - .7 * Math.min(1, scrollY / (innerHeight * .7)) : .3;
     fade = rm ? want : fade + (want - fade) * .08;
+    scene.draw(c, W, H, d, t, fade, rm);
     tree.draw(c, X0, Y0, d, depth, t, fade);
 
     const wind = .00022 + .0005 * Math.sin(t * .23) + .00025 * Math.sin(t * .61 + 1);
@@ -76,7 +78,7 @@ export function startSnow(cv) {
       if (o.on) {
         // Resting on a branch: slide outwards, then fall off the edge with a sideways push
         const spot = o.on;
-        spot.t += .0022 + .0025 * spot.t;
+        spot.t += (.0022 + .0025 * spot.t) * step;
         const [u, v] = tree.at(spot), x = X0 + u * k, y = Y0 + v * k;
         dot(o, x, y);
         if (spot.t >= 1) { o.on = null; o.x = (x - sx) / W; o.y = (y - sy) / H; o.push = spot.side * .0011; }
@@ -84,9 +86,9 @@ export function startSnow(cv) {
       }
       const y0 = o.y * H + sy;
       if (!rm) {
-        o.y += o.vy - sv * .00018 * o.z;
-        o.x += wind * o.z + o.push;
-        o.push *= .97;
+        o.y += o.vy * step - sv * .00018 * o.z;
+        o.x += (wind * o.z + o.push) * step;
+        o.push *= .97 ** step;
       }
       if (o.y > 1.06) { o.y = -.06; o.x = startX(o); }
       if (o.y < -.06) { o.y = 1.06; o.x = R(); }
@@ -118,10 +120,12 @@ export function startSnow(cv) {
   }
 
   const onMove = (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; };
-  function frame() {
+  function frame(now) {
+    step = last ? Math.min(3, (now - last) / 16.67) : 1;
+    last = now;
     sv = sv * .9 + (scrollY - ly) * .1;
     ly = scrollY;
-    t += .016;
+    t += .016 * step;
     draw();
     raf = requestAnimationFrame(frame);
   }

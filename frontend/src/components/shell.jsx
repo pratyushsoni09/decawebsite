@@ -308,7 +308,7 @@ export function Footer() {
   return (
     <footer>
       <div className="w">
-        {xmas && <p className="xw">Warm wishes for the holidays and a bright 2027.</p>}
+        {xmas && <p className="xw">Merry Christmas, and a bright 2027.</p>}
         <div className="fcl">
           <div>
             <a className="logo" href="#/">DecaCorpus</a>
